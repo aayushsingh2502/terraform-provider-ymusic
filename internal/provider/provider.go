@@ -31,7 +31,7 @@ type ymusicProviderModel struct {
 // Ensure the implementation satisfies the expected interfaces.
 var (
 	_ provider.Provider = &ymusicProvider{}
-	// _ provider.ProviderWithFunctions = &ymusicProvider{}
+	// _ provider.ProviderWithFunctions = &ymusicProvider{}.
 )
 
 // New is a helper function to simplify provider server and testing implementation.

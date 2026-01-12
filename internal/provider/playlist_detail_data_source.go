@@ -32,7 +32,7 @@ type playlistDetailDataSourceModel struct {
 	Videos       []videoModel `tfsdk:"videos"`
 }
 
-// videoModel maps video data
+// videoModel maps video data.
 type videoModel struct {
 	VideoID  types.String `tfsdk:"video_id"`
 	Title    types.String `tfsdk:"title"`
@@ -123,7 +123,7 @@ func (d *playlistDetailDataSource) Read(ctx context.Context, req datasource.Read
 	}
 
 	// Fetch playlist details
-	playlist, err := d.getPlaylist(ctx, config.PlaylistID.ValueString())
+	playlist, err := d.getPlaylist(config.PlaylistID.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Unable to Read YouTube Playlist",
@@ -158,8 +158,8 @@ func (d *playlistDetailDataSource) Configure(_ context.Context, req datasource.C
 	d.client = client
 }
 
-// getPlaylist fetches a playlist and its videos from YouTube API
-func (d *playlistDetailDataSource) getPlaylist(ctx context.Context, playlistID string) (*playlistDetailDataSourceModel, error) {
+// getPlaylist fetches a playlist and its videos from YouTube API.
+func (d *playlistDetailDataSource) getPlaylist(playlistID string) (*playlistDetailDataSourceModel, error) {
 	// Use a background context with timeout to avoid cancellations
 	ctxFetch, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
@@ -204,7 +204,7 @@ func (d *playlistDetailDataSource) getPlaylist(ctx context.Context, playlistID s
 			videos = append(videos, videoModel{
 				VideoID:  types.StringValue(item.Snippet.ResourceId.VideoId),
 				Title:    types.StringValue(item.Snippet.Title),
-				Position: types.Int64Value(int64(item.Snippet.Position)),
+				Position: types.Int64Value(item.Snippet.Position),
 			})
 		}
 
@@ -221,7 +221,7 @@ func (d *playlistDetailDataSource) getPlaylist(ctx context.Context, playlistID s
 		ID:           types.StringValue(playlist.Id),
 		Title:        types.StringValue(playlist.Snippet.Title),
 		Description:  types.StringValue(playlist.Snippet.Description),
-		ItemCount:    types.Int64Value(int64(playlist.ContentDetails.ItemCount)),
+		ItemCount:    types.Int64Value(playlist.ContentDetails.ItemCount),
 		ChannelID:    types.StringValue(playlist.Snippet.ChannelId),
 		ChannelTitle: types.StringValue(playlist.Snippet.ChannelTitle),
 		Videos:       videos,

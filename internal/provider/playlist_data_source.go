@@ -113,7 +113,7 @@ func (d *playlistDataSource) Read(ctx context.Context, req datasource.ReadReques
 		channelID = state.ChannelID.ValueString()
 	}
 
-	playlists, err := d.getAllPlaylists(ctx, 50, channelID)
+	playlists, err := d.getAllPlaylists(50, channelID)
 	if err != nil {
 		resp.Diagnostics.AddError(
 			"Unable to Read YouTube Playlists",
@@ -155,8 +155,8 @@ func (d *playlistDataSource) Configure(_ context.Context, req datasource.Configu
 	d.client = client
 }
 
-// getAllPlaylists fetches all playlists for the authenticated user
-func (d *playlistDataSource) getAllPlaylists(ctx context.Context, maxResults int64, channelID string) ([]playlistModel, error) {
+// getAllPlaylists fetches all playlists for the authenticated user.
+func (d *playlistDataSource) getAllPlaylists(maxResults int64, channelID string) ([]playlistModel, error) {
 	var playlists []playlistModel
 	pageToken := ""
 
@@ -191,7 +191,7 @@ func (d *playlistDataSource) getAllPlaylists(ctx context.Context, maxResults int
 			playlistModel := playlistModel{
 				PlaylistID:   types.StringValue(playlist.Id),
 				Title:        types.StringValue(playlist.Snippet.Title),
-				ItemCount:    types.Int64Value(int64(playlist.ContentDetails.ItemCount)),
+				ItemCount:    types.Int64Value(playlist.ContentDetails.ItemCount),
 				ChannelID:    types.StringValue(playlist.Snippet.ChannelId),
 				ChannelTitle: types.StringValue(playlist.Snippet.ChannelTitle),
 			}
