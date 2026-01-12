@@ -1,3 +1,5 @@
-provider "scaffolding" {
-  # example configuration here
+provider "ymusic" {
+  client_id     = "your-client-id"
+  client_secret = "your-client-secret"
+  refresh_token = "your-refresh-token"
 }
